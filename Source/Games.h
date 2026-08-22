@@ -25,6 +25,11 @@
 #define SKYSA_END          SKYSA_01_00_03
 
 // Skylanders Trap Team
+#define SKYSF_01_00_00     GameCode(2013, 10, 13,  1,  0,  0)
+#define SKYSF_BEGIN        SKYSF_01_00_00
+#define SKYSF_END          SKYSF_01_00_00
+
+// Skylanders Trap Team
 #define SKYTT_01_00_00     GameCode(2014, 10,  2,  1,  0,  0)
 #define SKYTT_01_01_00     GameCode(2014, 10,  2,  1,  1,  0)
 #define SKYTT_BEGIN        SKYTT_01_00_00
