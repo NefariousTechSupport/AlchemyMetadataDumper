@@ -370,8 +370,16 @@ void DumpMetaField(FileWriter& writer, int indent, Core::igMetaField* metafield,
 	if (data != nullptr)
 	{
 		const char* defaultString = metafield->getStringFromMemory(data, 0);
-		WriteFormattedText(REF(writer), " default=\"%s\"", FIX_STRING(defaultString));
-		ReleaseString(defaultString);
+
+		if (defaultString != nullptr)
+		{
+			// Done manually and not with the formatter to prevent buffer overflow
+			WriteFormattedText(REF(writer), " default=\"");
+			writer.WriteText(astrlen(FIX_STRING(defaultString)), FIX_STRING(defaultString));
+			WriteFormattedText(REF(writer), "\"");
+
+			ReleaseString(defaultString);
+		}
 	}
 
 	auint32_t templateParamCount;
