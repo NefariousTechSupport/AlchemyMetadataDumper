@@ -758,7 +758,11 @@ void MetadataDumperThread()
 {
 	_igReportPrintf("hai\n");
 
+#if IS_GAME(SKYSF) && TARGET_PS3 // Neffy - Swap Force PS3 just takes this long to run
+	asleep(300000);
+#else
 	asleep(10000);
+#endif // IS_GAME(SKYSF) && TARGET_PS3
 
 	_igReportPrintf("dumping metadata now\n");
 
