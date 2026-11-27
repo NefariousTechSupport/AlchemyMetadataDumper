@@ -59,7 +59,7 @@ public:
 			return Core::igMetaObject_isOfType(this, other);
 		}
 
-		inline const char* getName()
+		inline const char* getName() const
 		{
 			asize_t name = reinterpret_cast<asize_t>(_name);
 #if TARGET_WII // They use the most significant bit to store something on wii
