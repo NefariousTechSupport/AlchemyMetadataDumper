@@ -47,6 +47,20 @@ namespace Core
 		char* _fieldName;                   //0x1C
 	public:
 		igMemory<auint8_t> _default;        //0x20
+#elif TARGET_GAME >= SKYSF_BEGIN
+		aint16_t _parentMetaObjectIndex;    // 0x08
+		aint16_t _typeIndex;                // 0x0A
+		aint16_t _internalIndex;            // 0x0C
+		aint16_t _size;                     // 0x0E
+		auint16_t _offset;                  // 0x10
+		igObjectList* _attributes;          // 0x14
+		union
+		{
+			fieldProperties _properties;
+			auint32_t _propertiesBitfield;
+		};
+		char* _fieldName;                    // 0x1C
+		igMemory<auint8_t> _default;         // 0x20
 #else
 		union
 		{
@@ -63,7 +77,7 @@ namespace Core
 		auint16_t _size;                    //0x18
 		igObjectList* _attributes;          //0x1C
 		igMemory<auint8_t> _default;        //0x20
-#endif // TARGET_GAME >= SKYTT_BEGIN
+#endif // TARGET_GAME >= SKYTT_BEGIN + TARGET_GAME >= SKYSF_BEGIN
 
 		inline const char* getName()
 		{

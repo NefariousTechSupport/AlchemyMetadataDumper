@@ -10,6 +10,7 @@
 #include "alchemystdint.h"
 
 #include "igMetaField.hpp"
+#include "igMetaObject.hpp"
 #include "igObjectList.hpp"
 #include "igHashTable.hpp"
 
@@ -59,9 +60,33 @@ const avtindex_t Core::igMetaField::kVTIndex_getTemplateParameter        = 0x4E;
 
 
 // igHashTable
-const avtindex_t Core::igHashTableVirtuals::kVTIndex_keyTraitsInvalid    = 0x16;
-const avtindex_t Core::igHashTableVirtuals::kVTIndex_valueTraitsInvalid  = 0x19;
+const avtindex_t Core::igHashTableVirtuals::kVTIndex_keyTraitsInvalid    = 0x16; // Unknown
+const avtindex_t Core::igHashTableVirtuals::kVTIndex_valueTraitsInvalid  = 0x19; // Unknown
 
+
+
+
+
+//=============================================================================
+// Function definitions
+//=============================================================================
+// I could not find this in the binary at all, closest I found was
+// Core::igObject::isOfType which handles things differently, it's plausible
+// this function was inlined somehow, either via LTO or just through it being
+// defined in a header.
+static bool manual_igMetaObject_isOfType(const Core::igMetaObject* a, const Core::igMetaObject* b)
+{
+	while (a)
+	{
+		if (a == b)
+		{
+			return true;
+		}
+		a = a->_parent;
+	}
+	// Nothing found
+	return false;
+}
 
 
 
@@ -69,10 +94,11 @@ const avtindex_t Core::igHashTableVirtuals::kVTIndex_valueTraitsInvalid  = 0x19;
 //=============================================================================
 // Function addresses
 //=============================================================================
-DefineMethod(0x006d5418, int,                 __stubs::sprintf,              char*, const char*, ...);
-DefineMethod(0x006a52d4, bool,                Core::igMetaObject_isOfType,   const igMetaObject*, const igMetaObject*);
+DefineMethod(0x00c469f8, int,                 __stubs::sprintf,              char*, const char*, ...);
 DefineMethod(0x0069e9dc, Core::igMetaObject*, Core::igArkCore_getObjectMeta, igArkCore*, const char*);
 DefineMethod(0x006e2a24, int,                 _igReportPrintf,               const char*, ...);
+
+bool (*Core::igMetaObject_isOfType)(const igMetaObject*, const igMetaObject*) = manual_igMetaObject_isOfType;
 
 
 

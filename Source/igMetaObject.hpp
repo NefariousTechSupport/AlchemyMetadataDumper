@@ -9,14 +9,14 @@ namespace Core
 	class igMetaField;
 
 	class igMetaObject
-#if TARGET_GAME >= SKYTT_BEGIN
+#if TARGET_GAME >= SKYSF_BEGIN
 	: public igBaseMeta
 #else
 	: public igObject
 #endif // TARGET_GAME >= SKYTT_BEGIN
 	{
 	public:
-#if TARGET_GAME >= SKYTT_BEGIN
+#if TARGET_GAME >= SKYSF_BEGIN
 		igTVector<igMetaField*> _metaFields;
 		aint32_t _instanceCount;
 		void** _vTablePointer;
@@ -29,7 +29,7 @@ namespace Core
 		auint16_t _requiredAlignment;
 		igTVector<void*> _metaFunctions;
 		igObjectList* _attributes;
-#if TARGET_GAME <= SKYTT_END
+#if TARGET_GAME <= SKYSA_END && TARGET_GAME >= SKYTT_BEGIN && TARGET_GAME <= SKYTT_END
 		aint16_t _id;
 		aint16_t _tfbID;
 #else
@@ -80,7 +80,9 @@ namespace DotNet
 		Core::igObject* _vTable;
 		Core::igMetaObject* _boundMeta;
 		Core::igObject* _templateParameters;
+#if TARGET_GAME >= SKYSC_BEGIN
 		Core::igMetaObject* _patchMeta;
+#endif // TARGET_GAME >= SKYSC_BEGIN
 #if TARGET_GAME >= SKYIM_01_00_00 // These only exist on imaginators up (issue #3)
 		void* _dotNetFieldNames;
 		void* _cppFieldNames;

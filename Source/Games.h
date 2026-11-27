@@ -24,7 +24,7 @@
 #define SKYSA_BEGIN        SKYSA_01_00_01
 #define SKYSA_END          SKYSA_01_00_03
 
-// Skylanders Trap Team
+// Skylanders Swap Force
 #define SKYSF_01_00_00     GameCode(2013, 10, 13,  1,  0,  0)
 #define SKYSF_BEGIN        SKYSF_01_00_00
 #define SKYSF_END          SKYSF_01_00_00
