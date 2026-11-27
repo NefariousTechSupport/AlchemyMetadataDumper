@@ -590,7 +590,7 @@ void DumpMetaObject(FileWriter& writer, Core::igMetaObject* meta)
 
 			WriteFormattedTextIndented(REF(writer), 2, "<objectlist elementtype=\"%s\"/>\n", elementType->getName());
 		}
-#if TARGET_GAME > SKYSA_END // Temporary - idk how hashtables work in ssa
+#if TARGET_GAME > SKYSF_END // Temporary - idk how hashtables work before and including swap force
 		else if (meta->isOfType(hashTableMetaObject) && meta != hashTableMetaObject)
 		{
 			// Hashtables are a lil funky and have invalid keys/values, this
@@ -610,7 +610,7 @@ void DumpMetaObject(FileWriter& writer, Core::igMetaObject* meta)
 										keysField->_memType->getStringFromMemory(invalidKey, 0)
 										);
 		}
-#endif // TARGET_GAME > SKYSA_END
+#endif // TARGET_GAME > SKYSF_END
 	}
 
 	if (meta->_metaFields._count - fieldStart > 0)
