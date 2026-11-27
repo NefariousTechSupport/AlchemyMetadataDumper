@@ -49,6 +49,17 @@ bool streq(const char* a, const char* b)
 	return *b == 0x00;
 }
 
+int astrlen(const char* a)
+{
+	int len = 0;
+	while (*a != 0)
+	{
+		len++;
+		a++;
+	}
+	return len;
+}
+
 static Core::igMetaEnum* platformMetaEnum = 0;
 
 struct
