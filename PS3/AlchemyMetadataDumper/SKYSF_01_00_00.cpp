@@ -49,14 +49,14 @@ const avtindex_t Core::igObject::kVTIndex_clean                          = 19;
 const avtindex_t Core::igObjectListVirtuals::kVTIndex_getElementType     = 0x17;
 
 // igMetaField
-const avtindex_t Core::igMetaField::kVTIndex_getGenericMetaField         = 0x11;
-const avtindex_t Core::igMetaField::kVTIndex_computeSize                 = 0x1A;
-const avtindex_t Core::igMetaField::kVTIndex_computePlatformSize         = 0x1B;
-const avtindex_t Core::igMetaField::kVTIndex_computeRequiredAlignment    = 0x1E;
-const avtindex_t Core::igMetaField::kVTIndex_computePlatformAlignment    = 0x21;
-const avtindex_t Core::igMetaField::kVTIndex_getStringFromMemory         = 0x40;
-const avtindex_t Core::igMetaField::kVTIndex_getTemplateParameterCount   = 0x4D;
-const avtindex_t Core::igMetaField::kVTIndex_getTemplateParameter        = 0x4E;
+const avtindex_t Core::igMetaField::kVTIndex_getGenericMetaField         = 0x11; // Confirmed
+const avtindex_t Core::igMetaField::kVTIndex_computeSize                 = 0x1A; // Confirmed
+const avtindex_t Core::igMetaField::kVTIndex_computePlatformSize         = 0x1B; // Confirmed
+const avtindex_t Core::igMetaField::kVTIndex_computeRequiredAlignment    = 0x1E; // Unknown
+const avtindex_t Core::igMetaField::kVTIndex_computePlatformAlignment    = 0x1F; // Confirmed
+const avtindex_t Core::igMetaField::kVTIndex_getStringFromMemory         = 0x40; // Confirmed
+const avtindex_t Core::igMetaField::kVTIndex_getTemplateParameterCount   = 0x4D; // Confirmed
+const avtindex_t Core::igMetaField::kVTIndex_getTemplateParameter        = 0x4E; // Confirmed
 
 
 // igHashTable
