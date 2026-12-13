@@ -14,6 +14,59 @@ namespace Core
 	{
 		static const char* sPropertyTypeStrings[];
 
+#if IS_GAME(SKYSF)
+		// shift | bits | name               | notes
+		//=======|======|====================|====================
+		//  Unk  | Unk  | Unk                | Unk
+		//  0x06 | 0x01 | _mutable           | looked at igImage2::_lockCount field
+		//  Unk  | Unk  | Unk                | Possibly padding
+		//  N/A  |  N/A | _implicitAlignment | N/A in Swap Force
+		//  0x08 | 0x08 | _requiredAlignment | looked at igStructMetaField::setStructAlignment function
+		//  Unk  |  Unk | _itemsCopyMethod   | Possible N/A
+		//  Unk  |  Unk | _keysCopyMethod    | Possible N/A
+		//  Unk  |  Unk | _hasInvariance     | Possible N/A
+		//  Unk  |  Unk | _hasPoolName       | Not checked
+		//  0x17 | 0x03 | _isAlikeMethod     | looked at igImage2::_texHandle & _format fields. Ambiguous with _copyMethod
+		//  0x1A | 0x03 | _copyMethod        | looked at igImage2::_texHandle & _format fields. Ambiguous with _isAlikeMethod
+		//  0x1D | 0x01 | _persistent        | looked at igImage2::_texHandle field
+		//  0x1E | 0x02 | _resetMethod       | looked at igImage2::_texHandle & _format fields
+
+// Despite the fact I'm fairly confident in the reset/copy/isAlike method,
+// I've marked them as undefined for simplicity
+#define PROPERTY_RESET_METHOD_DEFINED       0
+#define PROPERTY_PERSISTENT_DEFINED         1
+#define PROPERTY_COPY_METHOD_DEFINED        0
+#define PROPERTY_IS_ALIKE_METHOD_DEFINED    0
+#define PROPERTY_ITEMS_COPY_METHOD_DEFINED  0
+#define PROPERTY_KEYS_COPY_METHOD_DEFINED   0
+#define PROPERTY_HAS_INVARIANCE_DEFINED     0
+#define PROPERTY_HAS_POOL_NAME_DEFINED      0
+#define PROPERTY_IMPLICIT_ALIGNMENT_DEFINED 0
+#define PROPERTY_REQUIRED_ALIGNMENT_DEFINED 1
+#define PROPERTY_MUTABLE_DEFINED            1
+
+		auint32_t _resetMethod : 2;
+		auint32_t _persistent : 1;
+		auint32_t _copyMethod : 3;
+		auint32_t _isAlikeMethod : 3;
+		auint32_t : 7;
+		auint32_t _requiredAlignment : 8;
+		auint32_t : 1;
+		auint32_t _mutable : 1;
+		auint32_t : 6;
+#else
+#define PROPERTY_COPY_METHOD_DEFINED        1
+#define PROPERTY_RESET_METHOD_DEFINED       1
+#define PROPERTY_IS_ALIKE_METHOD_DEFINED    1
+#define PROPERTY_ITEMS_COPY_METHOD_DEFINED  1
+#define PROPERTY_KEYS_COPY_METHOD_DEFINED   1
+#define PROPERTY_REQUIRED_ALIGNMENT_DEFINED 1
+#define PROPERTY_PERSISTENT_DEFINED         1
+#define PROPERTY_HAS_INVARIANCE_DEFINED     1
+#define PROPERTY_HAS_POOL_NAME_DEFINED      1
+#define PROPERTY_MUTABLE_DEFINED            1
+#define PROPERTY_IMPLICIT_ALIGNMENT_DEFINED 1
+
 		auint32_t _copyMethod : 2;
 		auint32_t _resetMethod : 2;
 		auint32_t _isAlikeMethod : 2;
@@ -25,7 +78,27 @@ namespace Core
 		auint32_t _hasPoolName : 1;
 		auint32_t _mutable : 1;
 		auint32_t _implicitAlignment : 1;
+#endif // IS_GAME(SKYSF)
 	};
+
+
+
+
+#if !defined(PROPERTY_RESET_METHOD_DEFINED)         \
+ || !defined(PROPERTY_PERSISTENT_DEFINED)           \
+ || !defined(PROPERTY_COPY_METHOD_DEFINED)          \
+ || !defined(PROPERTY_IS_ALIKE_METHOD_DEFINED)      \
+ || !defined(PROPERTY_ITEMS_COPY_METHOD_DEFINED)    \
+ || !defined(PROPERTY_KEYS_COPY_METHOD_DEFINED)     \
+ || !defined(PROPERTY_HAS_INVARIANCE_DEFINED)       \
+ || !defined(PROPERTY_HAS_POOL_NAME_DEFINED)        \
+ || !defined(PROPERTY_IMPLICIT_ALIGNMENT_DEFINED)   \
+ || !defined(PROPERTY_REQUIRED_ALIGNMENT_DEFINED)   \
+ || !defined(PROPERTY_MUTABLE_DEFINED)
+#error Not all property types are specified
+#endif
+
+
 
 
 	class igMetaField : public igObject

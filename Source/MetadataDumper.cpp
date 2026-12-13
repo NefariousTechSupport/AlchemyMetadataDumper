@@ -18,7 +18,7 @@
 #include "asleep.h"
 #include "fileio.hpp"
 
-#define DEBUG_LOGS 0
+#define DEBUG_LOGS 1
 
 #if DEBUG_LOGS
 #define DEBUGPRINTF(fmt, ...) _igReportPrintf(fmt, __VA_ARGS__)
@@ -205,47 +205,77 @@ void DumpMetaField(FileWriter& writer, int indent, Core::igMetaField* metafield,
 		WriteFormattedText(REF(writer), " name=\"%s\"", metafield->getName());
 	}
 
+#if PROPERTY_COPY_METHOD_DEFINED
 	if (metafield->_properties._copyMethod != 3)
 	{
 		WriteFormattedText(REF(writer), " copyMethod=\"%s\"", Core::fieldProperties::sPropertyTypeStrings[metafield->_properties._copyMethod]);
 	}
+#endif // PROPERTY_COPY_METHOD_DEFINED
+#if PROPERTY_RESET_METHOD_DEFINED
 	if (metafield->_properties._resetMethod != 3)
 	{
 		WriteFormattedText(REF(writer), " resetMethod=\"%s\"", Core::fieldProperties::sPropertyTypeStrings[metafield->_properties._resetMethod]);
 	}
+#endif // PROPERTY_RESET_METHOD_DEFINED
+#if PROPERTY_IS_ALIKE_METHOD_DEFINED
 	if (metafield->_properties._isAlikeMethod != 3)
 	{
 		WriteFormattedText(REF(writer), " isAlikeMethod=\"%s\"", Core::fieldProperties::sPropertyTypeStrings[metafield->_properties._isAlikeMethod]);
 	}
+#endif // PROPERTY_IS_ALIKE_METHOD_DEFINED
+#if PROPERTY_ITEMS_COPY_METHOD_DEFINED
 	if (metafield->_properties._itemsCopyMethod != 3)
 	{
 		WriteFormattedText(REF(writer), " itemsCopyMethod=\"%s\"", Core::fieldProperties::sPropertyTypeStrings[metafield->_properties._itemsCopyMethod]);
 	}
+#endif // PROPERTY_ITEMS_COPY_METHOD_DEFINED
+#if PROPERTY_KEYS_COPY_METHOD_DEFINED
 	if (metafield->_properties._keysCopyMethod != 3)
 	{
 		WriteFormattedText(REF(writer), " keysCopyMethod=\"%s\"", Core::fieldProperties::sPropertyTypeStrings[metafield->_properties._keysCopyMethod]);
 	}
+#endif // PROPERTY_KEYS_COPY_METHOD_DEFINED
+#if PROPERTY_PERSISTENT_DEFINED
 	if (!metafield->_properties._persistent)
 	{
 		writer.WriteText(19, " persistent=\"false\"");
 	}
+#endif // PROPERTY_PERSISTENT_DEFINED
+#if PROPERTY_HAS_INVARIANCE_DEFINED
 	if (metafield->_properties._hasInvariance)
 	{
 		writer.WriteText(21, " hasInvariance=\"true\"");
 	}
+#endif // PROPERTY_HAS_INVARIANCE_DEFINED
+#if PROPERTY_HAS_POOL_NAME_DEFINED
 	if (metafield->_properties._hasPoolName)
 	{
 		writer.WriteText(19, " hasPoolName=\"true\"");
 	}
+#endif // PROPERTY_HAS_POOL_NAME_DEFINED
+#if PROPERTY_MUTABLE_DEFINED
 	if (metafield->_properties._mutable)
 	{
 		writer.WriteText(15, " mutable=\"true\"");
 	}
+#endif // PROPERTY_MUTABLE_DEFINED
+#if PROPERTY_IMPLICIT_ALIGNMENT_DEFINED && PROPERTY_REQUIRED_ALIGNMENT_DEFINED
 	if (!metafield->_properties._implicitAlignment)
 	{
 		writer.WriteText(26, " implicitAlignment=\"false\"");
 		WriteFormattedText(REF(writer), " requiredAlignment=\"%d\"", metafield->computeRequiredAlignment());
 	}
+#elif !PROPERTY_IMPLICIT_ALIGNMENT_DEFINED && PROPERTY_REQUIRED_ALIGNMENT_DEFINED
+	if (metafield->_properties._requiredAlignment > 0)
+	{
+		WriteFormattedText(REF(writer), " requiredAlignment=\"%d\"", metafield->computeRequiredAlignment());
+	}
+#elif PROPERTY_IMPLICIT_ALIGNMENT_DEFINED && !PROPERTY_REQUIRED_ALIGNMENT_DEFINED
+	if (!metafield->_properties._implicitAlignment)
+	{
+		writer.WriteText(26, " implicitAlignment=\"false\"");
+	}
+#endif // (PROPERTY_IMPLICIT_ALIGNMENT_DEFINED && PROPERTY_REQUIRED_ALIGNMENT_DEFINED) + (!PROPERTY_IMPLICIT_ALIGNMENT_DEFINED && PROPERTY_REQUIRED_ALIGNMENT_DEFINED) + (PROPERTY_IMPLICIT_ALIGNMENT_DEFINED && !PROPERTY_REQUIRED_ALIGNMENT_DEFINED)
 
 
 	// Do not if/else this, only if
@@ -767,17 +797,39 @@ void MetadataDumperThread()
 	_igReportPrintf("dumping metadata now\n");
 
 	defaultMetaField._vTable = 0;
+#if PROPERTY_COPY_METHOD_DEFINED
 	defaultMetaField._properties._copyMethod = 3;
+#endif // PROPERTY_COPY_METHOD_DEFINED
+#if PROPERTY_RESET_METHOD_DEFINED
 	defaultMetaField._properties._resetMethod = 3;
+#endif // PROPERTY_RESET_METHOD_DEFINED
+#if PROPERTY_IS_ALIKE_METHOD_DEFINED
 	defaultMetaField._properties._isAlikeMethod = 3;
+#endif // PROPERTY_IS_ALIKE_METHOD_DEFINED
+#if PROPERTY_ITEMS_COPY_METHOD_DEFINED
 	defaultMetaField._properties._itemsCopyMethod = 3;
+#endif // PROPERTY_ITEMS_COPY_METHOD_DEFINED
+#if PROPERTY_KEYS_COPY_METHOD_DEFINED
 	defaultMetaField._properties._keysCopyMethod = 3;
+#endif // PROPERTY_KEYS_COPY_METHOD_DEFINED
+#if PROPERTY_REQUIRED_ALIGNMENT_DEFINED
 	defaultMetaField._properties._requiredAlignment = 1;
+#endif // PROPERTY_REQUIRED_ALIGNMENT_DEFINED
+#if PROPERTY_PERSISTENT_DEFINED
 	defaultMetaField._properties._persistent = 1;
+#endif // PROPERTY_PERSISTENT_DEFINED
+#if PROPERTY_HAS_INVARIANCE_DEFINED
 	defaultMetaField._properties._hasInvariance = 0;
+#endif // PROPERTY_HAS_INVARIANCE_DEFINED
+#if PROPERTY_HAS_POOL_NAME_DEFINED
 	defaultMetaField._properties._hasPoolName = 0;
+#endif // PROPERTY_HAS_POOL_NAME_DEFINED
+#if PROPERTY_MUTABLE_DEFINED
 	defaultMetaField._properties._mutable = 0;
+#endif // PROPERTY_MUTABLE_DEFINED
+#if PROPERTY_IMPLICIT_ALIGNMENT_DEFINED
 	defaultMetaField._properties._implicitAlignment = 1;
+#endif // PROPERTY_IMPLICIT_ALIGNMENT_DEFINED
 	defaultMetaField._default._buffer = 0;
 	defaultMetaField._default._size = 0;
 
